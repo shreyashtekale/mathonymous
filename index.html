@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#fff9e9" />
+  <meta name="description" content="Mathonymous — an exclusive social space for your Mathematics Department. Think, share, connect and stay anonymous." />
+  <title>Mathonymous — Bol Bindaas. Post Gumnaam.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #29251d;
+      --muted: #777064;
+      --cream: #fffaf0;
+      --yellow: #ffedb0;
+      --gold: #e5a82d;
+      --orange: #f28a27;
+      --line: rgba(112, 82, 27, .12);
+      --white: #fff;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 90% 5%, rgba(255, 204, 94, .24), transparent 28rem),
+        radial-gradient(circle at 0% 45%, rgba(255, 229, 153, .24), transparent 25rem),
+        var(--cream);
+      font-family: "DM Sans", sans-serif;
+      min-height: 100vh;
+    }
+    a { color: inherit; }
+    .page { width: min(1080px, calc(100% - 40px)); margin: auto; }
+    header {
+      height: 82px; display: flex; align-items: center; justify-content: space-between;
+      border-bottom: 1px solid var(--line);
+    }
+    .brand { display: flex; align-items: center; gap: 11px; text-decoration: none; }
+    .brand-logo {
+      width: 42px; height: 42px; border-radius: 13px; object-fit: cover;
+      box-shadow: 0 7px 18px rgba(221, 145, 34, .18);
+    }
+    .brand-name { font: 700 21px "Outfit", sans-serif; letter-spacing: -.5px; }
+    .dept-tag {
+      font-size: 12px; font-weight: 700; color: #9b6c17; background: #fff1c9;
+      border: 1px solid #f6dfaa; padding: 8px 12px; border-radius: 99px;
+    }
+    .hero {
+      display: grid; grid-template-columns: 1.1fr .9fr; gap: 54px; align-items: center;
+      padding: 76px 0 68px;
+    }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px; color: #a66a12;
+      background: #fff2cf; border: 1px solid #f5dfad; padding: 8px 13px;
+      border-radius: 99px; font-size: 12px; font-weight: 800; letter-spacing: .7px;
+      text-transform: uppercase;
+    }
+    h1 {
+      font: 800 clamp(46px, 7vw, 76px)/.99 "Outfit", sans-serif;
+      letter-spacing: -3.8px; margin: 22px 0 13px;
+    }
+    h1 span {
+      background: linear-gradient(90deg, #e9a323, #f17c28);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .tagline { font: 600 clamp(17px, 2.4vw, 21px) "Outfit", sans-serif; color: #6e5a35; margin: 0 0 18px; }
+    .intro { max-width: 510px; color: var(--muted); font-size: 16px; line-height: 1.8; margin: 0; }
+    .actions { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-top: 30px; }
+    .download {
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      min-height: 54px; padding: 0 23px; border-radius: 15px; text-decoration: none;
+      color: #fff; font-weight: 800; font-size: 15px;
+      background: linear-gradient(110deg, #f4a72d, #ef7928);
+      box-shadow: 0 12px 25px rgba(226, 132, 34, .25);
+      transition: transform .2s, box-shadow .2s;
+    }
+    .download:hover { transform: translateY(-3px); box-shadow: 0 16px 30px rgba(226, 132, 34, .32); }
+    .download:focus-visible { outline: 3px solid #9d6413; outline-offset: 4px; }
+    .small-note { color: #8b8375; font-size: 12px; }
+    .visual-wrap { position: relative; display: grid; place-items: center; min-height: 390px; }
+    .logo-glow {
+      position: absolute; width: min(370px, 86vw); aspect-ratio: 1; border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 207, 80, .42), rgba(255, 225, 151, .12) 62%, transparent 72%);
+      filter: blur(5px);
+    }
+    .hero-logo {
+      position: relative; z-index: 1; display: block; width: min(360px, 82vw);
+      aspect-ratio: 1; object-fit: cover; border-radius: 27%;
+      box-shadow: 0 28px 65px rgba(139, 83, 12, .2);
+      border: 5px solid rgba(255,255,255,.78);
+    }
+    .float { position: absolute; z-index: 2; display: grid; place-items: center; width: 54px; height: 54px; border-radius: 18px; background: #fff; box-shadow: 0 12px 30px rgba(99,72,22,.13); font-size: 24px; }
+    .float.one { top: 31px; right: 3%; transform: rotate(10deg); }
+    .float.two { bottom: 25px; left: 3%; transform: rotate(-9deg); }
+    .section-head { text-align: center; margin: 10px 0 27px; }
+    .section-head h2 { font: 700 30px "Outfit", sans-serif; letter-spacing: -.8px; margin: 0 0 8px; }
+    .section-head p { color: var(--muted); margin: 0; font-size: 14px; }
+    .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 68px; }
+    .feature {
+      background: rgba(255,255,255,.78); border: 1px solid var(--line); border-radius: 19px;
+      padding: 20px; min-height: 140px; transition: transform .2s, box-shadow .2s;
+    }
+    .feature:hover { transform: translateY(-4px); box-shadow: 0 15px 30px rgba(105,76,22,.07); }
+    .feature-icon { font-size: 23px; margin-bottom: 12px; }
+    .feature h3 { font: 700 15px "Outfit", sans-serif; margin: 0 0 6px; }
+    .feature p { color: var(--muted); font-size: 12px; line-height: 1.6; margin: 0; }
+    .bottom-cta {
+      text-align: center; padding: 36px 20px; margin-bottom: 50px; border-radius: 25px;
+      background: linear-gradient(115deg, #fff0bf, #fff8e7 60%, #ffe1bd);
+      border: 1px solid #f4dfb5;
+    }
+    .bottom-cta h2 { font: 700 27px "Outfit", sans-serif; margin: 0 0 8px; }
+    .bottom-cta p { color: #76694f; margin: 0 0 21px; font-size: 14px; }
+    footer { border-top: 1px solid var(--line); padding: 23px 0 30px; display: flex; justify-content: space-between; gap: 12px; color: #938a7b; font-size: 12px; }
+    @media (max-width: 720px) {
+      .page { width: min(100% - 34px, 520px); }
+      header { height: 70px; }
+      .brand-logo { width: 38px; height: 38px; border-radius: 11px; }
+      .brand-name { font-size: 19px; }
+      .dept-tag { font-size: 10px; padding: 7px 9px; }
+      .hero { grid-template-columns: 1fr; gap: 18px; padding: 53px 0 48px; text-align: center; }
+      h1 { letter-spacing: -2.7px; margin-top: 19px; }
+      .intro { margin: auto; font-size: 14px; max-width: 440px; }
+      .actions { justify-content: center; margin-top: 24px; }
+      .download { width: 100%; max-width: 320px; }
+      .small-note { width: 100%; }
+      .visual-wrap { min-height: 315px; margin-top: 2px; }
+      .hero-logo { width: min(275px, 78vw); border-width: 4px; }
+      .logo-glow { width: 300px; }
+      .float.one { right: 7%; top: 18px; }
+      .float.two { left: 5%; bottom: 15px; }
+      .section-head h2 { font-size: 26px; }
+      .features { grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 48px; }
+      .feature { padding: 16px; min-height: 137px; }
+      .bottom-cta { padding: 30px 17px; margin-bottom: 35px; }
+      .bottom-cta h2 { font-size: 24px; }
+      footer { flex-direction: column; align-items: center; text-align: center; }
+    }
+    @media (max-width: 380px) {
+      .features { grid-template-columns: 1fr; }
+      .feature { min-height: auto; }
+      .dept-tag { max-width: 115px; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <a class="brand" href="#" aria-label="Mathonymous home">
+        <img class="brand-logo" src="./mathonymous-logo.webp" alt="Mathonymous app logo" />
+        <span class="brand-name">Mathonymous</span>
+      </a>
+      <span class="dept-tag">🎓 Mathematics Community</span>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <span class="eyebrow">🧡 Your department. Your space.</span>
+          <h1>Think. Share.<br><span>Stay Anonymous.</span></h1>
+          <p class="tagline">Bol Bindaas. Post Gumnaam. 🕵️</p>
+          <p class="intro">
+            Meet <strong>Mathonymous</strong> — an exclusive social space for the Mathematics Department.
+            Share ideas, ask questions, post campus moments and connect with your classmates.
+            Choose to speak with your name or completely anonymously.
+          </p>
+          <div class="actions">
+            <!-- Upload your APK to the same GitHub Pages folder and name it app-release.apk,
+                 or change the href below to match your APK filename. -->
+            <a class="download" href="./app-release.apk" download="Mathonymous.apk">
+              <span>⬇️</span> Download Mathonymous
+            </a>
+            <span class="small-note">📱 Android app · APK download</span>
+          </div>
+        </div>
+
+        <div class="visual-wrap" aria-label="Mathonymous app logo">
+          <div class="logo-glow"></div>
+          <span class="float one">✨</span>
+          <span class="float two">🧡</span>
+          <img class="hero-logo" src="./mathonymous-logo.webp" alt="Mathonymous — the Mystery Mathematician" />
+        </div>
+      </section>
+
+      <section aria-labelledby="features-title">
+        <div class="section-head">
+          <h2 id="features-title">A space for every thought 💭</h2>
+          <p>Everything you need to be part of the conversation.</p>
+        </div>
+        <div class="features">
+          <article class="feature">
+            <div class="feature-icon">📝</div>
+            <h3>Create Posts</h3>
+            <p>Share thoughts, questions, experiences, images and videos.</p>
+          </article>
+          <article class="feature">
+            <div class="feature-icon">🕵️</div>
+            <h3>Go Anonymous</h3>
+            <p>Express yourself freely without revealing your identity.</p>
+          </article>
+          <article class="feature">
+            <div class="feature-icon">👤</div>
+            <h3>Post as Yourself</h3>
+            <p>Share with your name whenever you want to.</p>
+          </article>
+          <article class="feature">
+            <div class="feature-icon">❤️</div>
+            <h3>Like & Comment</h3>
+            <p>React to posts, exchange ideas and join conversations.</p>
+          </article>
+          <article class="feature">
+            <div class="feature-icon">📰</div>
+            <h3>Explore Class Feed</h3>
+            <p>Keep up with conversations and moments around your department.</p>
+          </article>
+          <article class="feature">
+            <div class="feature-icon">🔐</div>
+            <h3>Secure Login</h3>
+            <p>Access the community using your institute credentials.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="bottom-cta">
+        <h2>Your voice belongs here. 🧡</h2>
+        <p>Questions, confessions, mathematical ideas or campus stories — make your post.</p>
+        <a class="download" href="./app-release.apk" download="Mathonymous.apk">
+          ⬇️ Get Mathonymous
+        </a>
+      </section>
+    </main>
+
+    <footer>
+      <span>© <span id="year"></span> Mathonymous</span>
+      <span>Think. Share. Connect. Stay Anonymous. ✨</span>
+    </footer>
+  </div>
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
